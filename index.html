@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Play Walk Em Down · Tariq Lukis</title>
+<meta name="description" content="Fight robots as a zombie in this two-level Unity brawler by Tariq Lukis. Play in a desktop browser with a keyboard.">
+<meta property="og:image" content="https://tariqlukis.github.io/walk-em-down/cover.jpg">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="tl.svg"></head>
+<body>
+<header><a href="/air-raid/" class="brand"><b>TL</b> Tariq Lukis</a><a href="/air-raid/">← Portfolio</a></header>
+<main>
+<div class="bar"><h1>Walk Em Down</h1><button id="full">Full screen ↗</button></div>
+<div id="stage">
+<canvas id="game" width="1152" height="648" tabindex="0" aria-label="Walk Em Down game. Move with WASD, attack with J, K or L, and block with I."></canvas>
+<div id="loading"><span id="status" role="status">Loading Walk Em Down…</span><progress max="1" value="0"></progress><button id="retry" hidden>Retry</button></div>
+</div>
+<div class="bar"><div><kbd>WASD</kbd> Move &nbsp; <kbd>J</kbd> Light &nbsp; <kbd>K</kbd> Kick &nbsp; <kbd>L</kbd> Heavy &nbsp; <kbd>I</kbd> Block</div><span class="label">Desktop keyboard required</span></div>
+<section><h3>How to play</h3><div>
+<p>Click Start. Move close to a robot and face it to land a hit. Each defeat earns 100 points. Clear the six robots on the street, then enter the portal with 600 points.</p>
+<p>In the industrial yard, survive three waves of 5, 8 and 12 robots. Your score starts over here. Hearts restore all your health. The strength pickup gives you 50% more damage for 25 seconds.</p>
+</div></section>
+</main>
+<footer>Built by Tariq Lukis <a href="https://github.com/tariqlukis/walk-em-down#credits">Credits ↗</a></footer>
+<script>
+const game=document.querySelector('#game'), loading=document.querySelector('#loading'),
+statusText=document.querySelector('#status'),progress=document.querySelector('progress'),
+retry=document.querySelector('#retry'),full=document.querySelector('#full');
+retry.onclick=()=>location.reload();
+function fail(reason){
+ console.error(reason);
+ loading.hidden=false;progress.hidden=true;retry.hidden=false;
+ statusText.textContent='Could not start Walk Em Down. Try a desktop browser with WebGL 2 and hardware acceleration enabled.';
+}
+const loader=document.createElement('script');
+loader.src='Build/WalkEmDown.loader.js';
+loader.onerror=()=>fail('Unable to load Unity');
+loader.onload=()=>createUnityInstance(game,{
+ dataUrl:'Build/WalkEmDown.data.unityweb',
+ frameworkUrl:'Build/WalkEmDown.framework.js.unityweb',
+ codeUrl:'Build/WalkEmDown.wasm.unityweb',
+ streamingAssetsUrl:'StreamingAssets',
+ companyName:'Tariq Lukis',productName:'Walk Em Down',productVersion:'1.0',
+ devicePixelRatio:Math.min(window.devicePixelRatio||1,1.5)
+},v=>{progress.value=v; statusText.textContent=v>=.9?'Starting Walk Em Down…':'Loading Walk Em Down · '+Math.round(v*100)+'%'}).then(instance=>{
+ loading.hidden=true;game.focus({preventScroll:true});
+ full.onclick=()=>instance.SetFullscreen(1);full.disabled=false;
+}).catch(fail);
+full.disabled=true;
+document.body.append(loader);
+window.addEventListener('keydown',e=>{if(document.activeElement===game && ['ArrowLeft','ArrowRight','Space'].includes(e.code))e.preventDefault()});
+</script>
+</body>
+</html>
+
