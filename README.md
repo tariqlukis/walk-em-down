@@ -1,6 +1,6 @@
 # Walk Em Down
 
-[Play in your browser](https://tariqlukis.github.io/walk-em-down/) · [Tariq Lukis portfolio](https://tariqlukis.github.io/air-raid/)
+[Play in your browser](https://tariqlukis.github.io/walk-em-down/) · [Tariq Lukis portfolio](https://tariqlukis.github.io/play/)
 
 A third-person fighting game I designed and programmed as a school project in Unity 6 and C#. You play as a zombie fighting robots. The street level introduces one-on-one combat, then the industrial yard tests how well you can manage a crowd.
 
