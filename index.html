@@ -6,7 +6,7 @@
 <title>Play Walk Em Down · Tariq Lukis</title>
 <meta name="description" content="Fight robots as a zombie in this two-level Unity brawler by Tariq Lukis. Play in a desktop browser with a keyboard.">
 <meta property="og:image" content="https://tariqlukis.github.io/walk-em-down/cover.jpg">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=3">
 <link rel="icon" href="tl.svg"></head>
 <body>
 <header><a href="/play/" class="brand"><b>TL</b> Tariq Lukis</a><a href="/play/">← Portfolio</a></header>
@@ -19,10 +19,14 @@
 <div class="bar"><div><kbd>WASD</kbd> Move &nbsp; <kbd>J</kbd> Light &nbsp; <kbd>K</kbd> Kick &nbsp; <kbd>L</kbd> Heavy &nbsp; <kbd>I</kbd> Block</div><span class="label">Desktop keyboard required</span></div>
 <section><h3>How to play</h3><div>
 <p>Click Start. Move close to a robot and face it to land a hit. Each defeat earns 100 points. Clear the six robots on the street, then enter the portal with 600 points.</p>
-<p>In the industrial yard, survive three waves of 5, 8 and 12 robots. Your score starts over here. Hearts restore all your health. The strength pickup gives you 50% more damage for 25 seconds.</p>
+<p>Your score resets in the industrial yard. Survive all three waves to win. Hearts restore all your health. The strength pickup gives you 50% more damage for 25 seconds.</p>
 </div></section>
+<section><h3>About Walk Em Down</h3>
+<div><p>Walk Em Down starts with six one-on-one fights. Each attack has its own cooldown, so players have to time their strikes and blocks. In the industrial yard, the first wave sends five robots at eight-second intervals. By the third wave, twelve robots arrive four seconds apart.</p>
+<p>I built the combat and enemy behavior in C#. I used raycasts to detect hits and programmed enemies to turn toward the player, close the distance and attack within range. I also produced the soundtrack, both independently and with collaborators.</p>
+<a href="https://github.com/tariqlukis/walk-em-down#credits">Project notes &amp; credits ↗</a></div></section>
 </main>
-<footer>Built by Tariq Lukis <a href="https://github.com/tariqlukis/walk-em-down#credits">Credits ↗</a></footer>
+<footer>Built by Tariq Lukis <a href="/play/">All games ↗</a></footer>
 <script>
 const game=document.querySelector('#game'), loading=document.querySelector('#loading'),
 statusText=document.querySelector('#status'),progress=document.querySelector('progress'),
